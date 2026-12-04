@@ -51,9 +51,7 @@ goversWrite() {
     # and set ENV VARs to this version's location
     local envFile="${GOVERS_INSTALL_DIR}/.env"
     echo "export PATH; PATH='${p}'" > "${envFile}"
-    echo "export GOROOT; GOROOT='${groot}'" >> "${envFile}"
     echo "export GOMODCACHE; GOMODCACHE='"${GOVERS_INSTALL_DIR}/modcache"'" >> "${envFile}"
-    echo "export GOTOOLDIR; GOTOOLDIR='"${groot}/pkg/tool/darwin_amd64"'" >> "${envFile}"
 
     # shellcheck source=${GOVERS_INSTALL_DIR}/.env
     . "${envFile}" &> /dev/null || goversError "Couldn't source environment"
